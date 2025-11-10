@@ -55,9 +55,9 @@ export const CopyRightInlineBlock: Block = {
       name: 'text',
       type: 'text',
       label: 'Text',
-      defaultValue: 'Acme. All rights reserved.',
+      defaultValue: 'Karigor AI Labs. All rights reserved.',
       admin: {
-        description: "Text to display after the years. e.g. 'Acme. All rights reserved.'",
+        description: "Text to display after the years. e.g. 'Karigor AI Labs. All rights reserved.'",
       },
     },
   ],

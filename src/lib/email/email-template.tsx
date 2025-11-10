@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import type { LayoutClassNames } from './components/layout'
 import Layout from './components/layout'
 
-export interface AcmeTemplateProps {
+export interface KarigorTemplateProps {
   heading: string
   subtitle?: string
   content: ReactNode
@@ -16,7 +16,7 @@ export interface AcmeTemplateProps {
   preview?: string
 }
 
-export const AcmeTemplate = ({
+export const KarigorTemplate = ({
   heading,
   subtitle = undefined,
   content = '',
@@ -25,7 +25,7 @@ export const AcmeTemplate = ({
   url,
   baseUrl,
   preview,
-}: AcmeTemplateProps) => {
+}: KarigorTemplateProps) => {
   return (
     <Layout
       heading={heading}
@@ -41,4 +41,8 @@ export const AcmeTemplate = ({
   )
 }
 
-export default AcmeTemplate
+// Keep backward compatibility
+export const AcmeTemplate = KarigorTemplate
+export type AcmeTemplateProps = KarigorTemplateProps
+
+export default KarigorTemplate

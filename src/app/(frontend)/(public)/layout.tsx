@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
   openGraph: mergeOpenGraph(),
   title: {
-    template: '%s | Acme',
-    default: 'Acme',
+    template: '%s | Karigor AI Labs',
+    default: 'Karigor AI Labs',
   },
-  description: 'Acme',
+  description: 'AI Applications & Agentic Engineering R&D Lab',
   robots: {
     index: true,
     follow: true,

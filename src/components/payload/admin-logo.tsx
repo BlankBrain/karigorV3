@@ -1,10 +1,10 @@
-import { AcmeLogoIcon } from '../icons'
+import { KarigorIconOnly } from '../icons'
 
 export default function AdminLogo() {
   return (
     <div className="admin-logo-container">
-      <AcmeLogoIcon className="admin-logo-icon" />
-      <span className="admin-logo-text">Acme Admin Portal</span>
+      <KarigorIconOnly width={32} height={32} className="admin-logo-icon" />
+      <span className="admin-logo-text">Karigor AI Labs</span>
     </div>
   )
 }

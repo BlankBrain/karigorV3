@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { SignedIn, SignedOut, UserButton } from '@daveyplate/better-auth-ui'
 import { AnimatePresence, motion } from 'motion/react'
-import { AcmeLogoIcon } from '../icons'
+import { AcmeLogoIcon, KarigorIconOnly } from '../icons'
 import { Button } from '../ui/button'
 import { Container } from './elements'
 
@@ -34,6 +34,11 @@ export default function Header() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,7 +73,7 @@ export default function Header() {
           <div className="max-lg:not-in-data-[state=active]:h-16 relative flex flex-wrap items-center justify-between py-1.5 lg:py-5">
             <div className="max-lg:in-data-[state=active]:border-foreground/5 max-lg:in-data-[state=active]:border-b flex items-center justify-between gap-8 max-lg:h-14 max-lg:w-full">
               <Link href="/" aria-label="home">
-                <AcmeLogoIcon className="h-5" />
+                <AcmeLogoIcon className="h-6 w-auto" />
               </Link>
 
               <button
@@ -102,7 +107,7 @@ export default function Header() {
                           aria-label="home"
                           className="hover:bg-foreground/5 flex size-7 rounded-md"
                         >
-                          <AcmeLogoIcon className="m-auto size-4" />
+                          <KarigorIconOnly width={20} height={20} className="m-auto" />
                         </Link>
                       </motion.div>
                     )}
@@ -175,18 +180,20 @@ export default function Header() {
                   </div>
                 </SignedOut>
                 <SignedIn>
-                  <UserButton
-                    size={isLarge ? 'icon' : 'default'}
-                    variant="ghost"
-                    additionalLinks={[
-                      {
-                        signedIn: true,
-                        icon: <AppWindowMac />,
-                        label: 'Dashboard',
-                        href: '/dashboard',
-                      },
-                    ]}
-                  />
+                  {mounted && (
+                    <UserButton
+                      size={isLarge ? 'icon' : 'default'}
+                      variant="ghost"
+                      additionalLinks={[
+                        {
+                          signedIn: true,
+                          icon: <AppWindowMac />,
+                          label: 'Dashboard',
+                          href: '/dashboard',
+                        },
+                      ]}
+                    />
+                  )}
                 </SignedIn>
               </div>
             </div>

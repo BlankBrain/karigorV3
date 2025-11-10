@@ -6,7 +6,7 @@ import type { Plugin } from 'payload'
 import type { Blog } from '@/payload-types'
 
 const generateTitle: GenerateTitle<Blog> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Acme` : 'Acme'
+  return doc?.title ? `${doc.title} | Karigor AI Labs` : 'Karigor AI Labs'
 }
 
 const generateURL: GenerateURL<Blog> = ({ doc }) => {
